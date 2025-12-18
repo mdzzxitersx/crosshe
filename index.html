@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>iOS Crosshair PRO</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont;
+}
+
+/* Crosshair container */
+#crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Circle */
+.circle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid red;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Dot */
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: red;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Lines */
+.line {
+  position: absolute;
+  background: red;
+}
+
+.top    { width: 2px; height: 16px; top: 0; left: 50%; transform: translateX(-50%); }
+.bottom { width: 2px; height: 16px; bottom: 0; left: 50%; transform: translateX(-50%); }
+.left   { width: 16px; height: 2px; left: 0; top: 50%; transform: translateY(-50%); }
+.right  { width: 16px; height: 2px; right: 0; top: 50%; transform: translateY(-50%); }
+
+/* Control panel */
+#panel {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  padding: 12px;
+  border-radius: 14px;
+  color: white;
+}
+
+input, select {
+  width: 180px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="crosshair"></div>
+
+<div id="panel">
+  <div>
+    Size
+    <input type="range" min="20" max="120" value="60" id="sizeSlider">
+  </div>
+  <div style="margin-top:8px;">
+    Shape
+    <select id="shapeSelect">
+      <option value="cross">Cross + Circle</option>
+      <option value="circle">Circle Only</option>
+      <option value="dot">Dot</option>
+      <option value="plus">Plus</option>
+    </select>
+  </div>
+</div>
+
+<script>
+const crosshair = document.getElementById("crosshair");
+const slider = document.getElementById("sizeSlider");
+const shape = document.getElementById("shapeSelect");
+
+function render(type) {
+  crosshair.innerHTML = "";
+
+  if (type === "cross") {
+    crosshair.innerHTML = `
+      <div class="circle"></div>
+      <div class="line top"></div>
+      <div class="line bottom"></div>
+      <div class="line left"></div>
+      <div class="line right"></div>
+    `;
+  }
+
+  if (type === "circle") {
+    crosshair.innerHTML = `<div class="circle"></div>`;
+  }
+
+  if (type === "dot") {
+    crosshair.innerHTML = `<div class="dot"></div>`;
+  }
+
+  if (type === "plus") {
+    crosshair.innerHTML = `
+      <div class="line top"></div>
+      <div class="line bottom"></div>
+      <div class="line left"></div>
+      <div class="line right"></div>
+    `;
+  }
+}
+
+slider.addEventListener("input", e => {
+  crosshair.style.width = e.target.value + "px";
+  crosshair.style.height = e.target.value + "px";
+});
+
+shape.addEventListener("change", e => render(e.target.value));
+
+render("cross");
+</script>
+
+</body>
+</html>
